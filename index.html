@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="tg"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KitobPrime — мағозаи китоб</title><meta name="description" content="Китобҳои машҳур, нав ва русӣ. Фармоиш тавассути WhatsApp."><link rel="stylesheet" href="style.css"></head><body>
+<header><div class="top"><a class="brand" href="#home"><svg viewBox="0 0 48 36"><path d="M1 3c8-3 16-3 22 2v30c-6-4-14-4-22-2zM47 3c-8-3-16-3-22 2v30c6-4 14-4 22-2z"/></svg><span><b>KITOBPRIME</b><small>Баҳри дониш, барои оянда!</small></span></a>
+<input id="search" type="search" placeholder="Ҷустуҷӯи китоб..." aria-label="Ҷустуҷӯ">
+<div class="langs"><button data-lang="tj">TJ</button><button data-lang="ru">RU</button><button data-lang="en">EN</button></div>
+<button id="cartBtn" aria-label="Сабад"><svg viewBox="0 0 24 24"><path d="M2 3h3l3 12h11l2-9H6M9 20h.1M18 20h.1"/></svg><b id="count">0</b></button></div>
+<nav id="nav"><a href="#home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>Асосӣ</a><a href="#catalog"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1"/></svg>Каталог</a><a href="#sets"><svg viewBox="0 0 24 24"><path d="M3 9h18v4H3zM5 13v8h14v-8M12 9v12M12 9C9 9 6 3 12 5c6-2 3 4 0 4"/></svg>Наборҳо</a><a href="#russian"><svg viewBox="0 0 24 24"><path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1zM12 6v14"/></svg>Китобҳои русӣ</a><a href="#new"><svg viewBox="0 0 24 24"><path d="M12 3c1 5 6 6 6 11a6 6 0 01-12 0c0-3 2-4 3-6 0 2 1 3 2 3 2-2 1-5 1-8z"/></svg>Китобҳои нав</a><a href="#popular"><svg viewBox="0 0 24 24"><path d="M12 3l3 6 6 1-4.5 4 1 6-5.5-3-5.5 3 1-6L3 10l6-1z"/></svg>Китобҳои машҳур</a><a href="#ideas"><svg viewBox="0 0 24 24"><path d="M4 4h16v12H9l-5 4z"/></svg>Фикрҳо</a><a href="#contact"><svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-3 2a12 12 0 006 6l2-3 5 2v4c0 1-1 2-2 2A17 17 0 013 5c0-1 1-2 2-2z"/></svg>Бо мо тамос</a></nav></header>
+<div class="promo">🚚 Аз 3 китоб — расондан ройгон: дар Душанбе, берун аз шаҳр то пеши такси</div>
+<main>
+<div data-page="home">
+<div class="hero"><h1 id="heroTitle">Китоби хуб — беҳтарин тӯҳфа</h1><p id="heroSub">Китобҳои машҳур, нав ва русӣ. Фармоиш тавассути WhatsApp.</p><a class="btn" href="#catalog">Дидани каталог</a></div>
+<div class="tiles">
+<a href="#catalog">📚<b>Каталог</b></a><a href="#popular">🔥<b>Машҳур</b></a><a href="#new">✨<b>Китобҳои нав</b></a><a href="#russian">📖<b>Китобҳои русӣ</b></a><a href="#sets">🎁<b>Наборҳо</b></a><a href="#ideas">💡<b>Фикрҳо</b></a></div>
+<p class="ok" id="status" role="status">Боркунӣ…</p>
+<section id="home-popular" hidden><h2>Китобҳои машҳур</h2><div class="grid"></div></section>
+</div>
+<section id="popular"><h2>Китобҳои машҳур</h2><div class="grid"></div><p class="empty" hidden>Ба зудӣ.</p></section>
+<section id="new"><h2>Китобҳои нав</h2><div class="grid"></div><p class="empty" hidden>Ба зудӣ.</p></section>
+<section id="russian"><h2>Китобҳои русӣ</h2><div class="grid"></div><p class="empty" hidden>Ба зудӣ.</p></section>
+<section id="sets"><h2>Наборҳо</h2><p class="empty" hidden>Наборҳо ба зудӣ илова мешаванд.</p><div class="sets"></div></section>
+<section id="catalog"><h2>Каталог</h2><select id="sort" aria-label="Тартиб"><option value="">Аввал нав</option><option value="up">Аввал арзон</option><option value="down">Аввал қимат</option></select>
+<div class="chips"></div>
+<div class="grid" id="all"></div><p class="empty" id="none" hidden>Чизе ёфт нашуд.</p></section>
+<section id="ideas"><h2>Фикрҳо</h2><p class="empty" id="noIdeas" hidden>Ба зудӣ.</p><div class="ideas" id="ideaList"></div>
+<form class="review box"><h3>Фикри худро нависед</h3>
+<input name="rname" placeholder="Номи шумо" maxlength="40" required><textarea name="review" rows="4" placeholder="Фикри шумо..." maxlength="600" required></textarea>
+<input name="website" class="hp" tabindex="-1" autocomplete="off"><button class="btn">Фиристодан</button>
+<p class="ok" id="rmsg" hidden></p></form>
+<div class="ideas" id="reviewList"></div></section>
+<section id="contact"><h2>Тамос бо мо</h2><p>Савол доред? Ба мо нависед.</p><a class="btn" id="waLink" target="_blank" rel="noopener" href="https://wa.me/992119910064">WhatsApp: +992119910064</a></section>
+</main>
+<footer><a class="logo" href="#home">Kitob<span>Prime</span></a><div>
+<a id="instagram" target="_blank" rel="noopener" href="https://instagram.com/kitobprime">Instagram</a><a id="tiktok" target="_blank" rel="noopener" href="https://www.tiktok.com/@kitobprime">TikTok</a><a id="telegram" target="_blank" rel="noopener" href="https://t.me/kitobprime">Telegram</a></div><small>© <span id="year">2026</span> kitobprime.ru</small></footer>
+<aside id="cart" aria-label="Сабад"><div class="head"><h2>Сабад</h2><button data-close>✕</button></div><div id="items"></div>
+<div id="delivery"></div>
+<div class="total">Ҳамагӣ: <b id="total">0</b></div>
+<input id="name" placeholder="Номи шумо" autocomplete="name" maxlength="80"><input id="addr" placeholder="Шаҳр / суроға" maxlength="200">
+<button class="btn" id="order">Заказ кардан (WhatsApp)</button></aside>
+<dialog id="info"><button data-x>✕</button><h3></h3><p class="who"></p><p class="text"></p><button class="btn">Ба сабад</button></dialog>
+<div id="toast">Ба сабад илова шуд ✓</div>
+<script src="vendor/supabase.js"></script><script src="config.js"></script><script src="common.js"></script><script src="app.js"></script><script src="setview.js"></script></body></html>
